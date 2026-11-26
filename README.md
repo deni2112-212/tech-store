@@ -25,3 +25,11 @@
 Проєкт збирається командою `npm run build`; Vite використовує відносний base (`./`). Для статичного розгортання завантажте в GitHub готовий проєкт і налаштуйте Pages через GitHub Actions з Vite build, або розгорніть папку `dist` на Netlify.
 
 Зображення завантажуються з Unsplash і потребують інтернету.
+
+
+## Публікація на GitHub Pages
+
+1. Завантажте вміст цієї папки `tech-store` у корінь репозиторію GitHub з назвою `tech-store` (гілка `main`).
+2. У репозиторії відкрийте Settings → Pages та виберіть Source: GitHub Actions.
+3. Після push GitHub Actions автоматично збере та опублікує сайт.
+4. Адреса сайту: https://<ваш-логін>.github.io/tech-store/
