@@ -3,8 +3,8 @@ import vue from '@vitejs/plugin-vue'
 
 export default defineConfig({
   plugins: [vue()],
-  // Залишаємо відносний шлях для GitHub Pages.
-  base: './',
+  // Репозиторій GitHub Pages: https://deni2112-212.github.io/tech-store/
+  base: '/tech-store/',
   server: {
     proxy: {
       // Локально Vite передає API-запити PHP-серверу.

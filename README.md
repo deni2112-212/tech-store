@@ -133,3 +133,11 @@ GitHub Pages є статичним хостингом і не виконує PHP
 PHP API вже надсилає CORS-заголовки для запитів із GitHub Pages. Якщо хостинг додає власні обмеження, дозвольте origin `https://deni2112-212.github.io`. Не залишайте `CHANGE-ME.example`: без реальної адреси PHP-хостингу онлайн-каталог не завантажиться.
 
 Для локального запуску використовуйте `.env.development`, Vite proxy та команди з розділів 2–3 вище.
+
+## 9. Виправлена публікація на GitHub Pages
+
+У репозиторії додано workflow `.github/workflows/deploy.yml`. Він збирає Vue через `npm run build` і публікує саме папку `dist`, а не вихідний `index.html` із посиланням на `/src/main.js`.
+
+Для репозиторію `tech-store` у `vite.config.js` встановлено `base: '/tech-store/'`. У GitHub відкрийте **Settings → Pages → Build and deployment → Source** та виберіть **GitHub Actions**.
+
+Якщо PHP API буде розміщено на окремому хостингу, додайте в GitHub **Settings → Secrets and variables → Actions → Variables** змінну `VITE_API_URL` зі значенням повної HTTPS-адреси, наприклад `https://your-host.example/api/products.php`, і повторно запустіть workflow. Без реального PHP-хостингу сайт опублікується, але каталог онлайн не завантажиться: GitHub Pages не виконує PHP.
