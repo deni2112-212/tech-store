@@ -1,0 +1,82 @@
+[
+  {
+    "id": 1,
+    "name": "GeForce RTX 4070 SUPER",
+    "category": "Відеокарти",
+    "price": 28999,
+    "description": "Потужна графіка для ігор та творчості.",
+    "image": "https://images.unsplash.com/photo-1591488320449-011701bb6704?auto=format&fit=crop&w=900&q=85"
+  },
+  {
+    "id": 2,
+    "name": "AMD Radeon RX 7800 XT",
+    "category": "Відеокарти",
+    "price": 23999,
+    "description": "Висока продуктивність у сучасних іграх.",
+    "image": "https://images.unsplash.com/photo-1587202372634-32705e3bf49c?auto=format&fit=crop&w=900&q=85"
+  },
+  {
+    "id": 3,
+    "name": "ASUS TUF Gaming 27”",
+    "category": "Монітори",
+    "price": 11999,
+    "description": "27 дюймів, швидка частота оновлення.",
+    "image": "https://images.unsplash.com/photo-1527219525722-f9767b6b9a9b?auto=format&fit=crop&w=900&q=85"
+  },
+  {
+    "id": 4,
+    "name": "Samsung Odyssey 32”",
+    "category": "Монітори",
+    "price": 16999,
+    "description": "Захопливий екран для ігор і роботи.",
+    "image": "https://images.unsplash.com/photo-1527443224154-c4a3942d3acf?auto=format&fit=crop&w=900&q=85"
+  },
+  {
+    "id": 5,
+    "name": "Intel Core i7-14700K",
+    "category": "Процесори",
+    "price": 17999,
+    "description": "Багатозадачність та висока швидкість.",
+    "image": "https://images.unsplash.com/photo-1591799264318-7e6efb5ddb18?auto=format&fit=crop&w=900&q=85"
+  },
+  {
+    "id": 6,
+    "name": "AMD Ryzen 7 7800X3D",
+    "category": "Процесори",
+    "price": 18999,
+    "description": "Чудовий вибір для ігрової системи.",
+    "image": "https://images.unsplash.com/photo-1555617981-dac3880eac6e?auto=format&fit=crop&w=900&q=85"
+  },
+  {
+    "id": 7,
+    "name": "Kingston Fury 32 GB DDR5",
+    "category": "Оперативна пам’ять",
+    "price": 4299,
+    "description": "Комплект пам’яті для сучасного ПК.",
+    "image": "https://images.unsplash.com/photo-1562976540-1502c214c8c8?auto=format&fit=crop&w=900&q=85"
+  },
+  {
+    "id": 8,
+    "name": "Samsung 990 EVO 1 TB",
+    "category": "SSD",
+    "price": 3799,
+    "description": "Швидкий NVMe SSD для системи та ігор.",
+    "image": "https://images.unsplash.com/photo-1597872200969-2b65d56bd2c3?auto=format&fit=crop&w=900&q=85"
+  },
+  {
+    "id": 9,
+    "name": "Corsair RM850e 850W",
+    "category": "Блоки живлення",
+    "price": 5699,
+    "description": "Надійне живлення для продуктивного ПК.",
+    "image": "https://images.unsplash.com/photo-1581092918056-0c4c3acd3789?auto=format&fit=crop&w=900&q=85"
+  },
+  {
+    "id": 10,
+    "name": "Logitech G502 HERO",
+    "category": "Периферія",
+    "price": 2499,
+    "description": "Точна ігрова миша з налаштуваннями.",
+    "image": "https://images.unsplash.com/photo-1527814050087-3793815479db?auto=format&fit=crop&w=900&q=85"
+  }
+]

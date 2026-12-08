@@ -3,9 +3,11 @@ import { computed, onMounted, ref, watch } from 'vue'
 import ProductCard from './components/ProductCard.vue'
 import CartItem from './components/CartItem.vue'
 
-// У режимі розробки запит /api проксіюється на PHP-сервер.
-// Для GitHub Pages вкажіть повну адресу розміщеного PHP API у VITE_API_URL.
-const API_URL = (import.meta.env.VITE_API_URL || '/api/products.php').trim()
+// GitHub Pages не виконує PHP, тому онлайн-версія читає public/catalog.json.
+// Локально Vue отримує товари з PHP API через Vite proxy.
+const PRODUCTS_SOURCE = import.meta.env.PROD
+  ? `${import.meta.env.BASE_URL}catalog.json`
+  : '/api/products.php'
 
 const products = ref([])
 const loading = ref(true)
@@ -15,24 +17,17 @@ async function loadProducts() {
   loading.value = true
   apiError.value = ''
   try {
-    const response = await fetch(API_URL, {
-      headers: { Accept: 'application/json' }
-    })
-    if (!response.ok) {
-      throw new Error(`Помилка API: HTTP ${response.status}. Для GitHub Pages налаштуйте VITE_API_URL на адресу PHP-хостингу.`)
-    }
+    const response = await fetch(PRODUCTS_SOURCE, { headers: { Accept: 'application/json' } })
+    if (!response.ok) throw new Error(`Не вдалося завантажити каталог: HTTP ${response.status}`)
     const data = await response.json()
-    if (!Array.isArray(data)) {
-      throw new Error(data.error || 'API повернуло некоректний формат даних')
-    }
+    if (!Array.isArray(data)) throw new Error(data.error || 'Джерело повернуло некоректний формат даних')
     products.value = data
   } catch (error) {
-    apiError.value = `${error.message}. Перевірте, чи запущений PHP-сервер та чи правильно налаштована адреса API.`
+    apiError.value = `${error.message}. ${import.meta.env.PROD ? 'Перевірте наявність catalog.json у публікації.' : 'Перевірте, чи запущений PHP-сервер на 127.0.0.1:8000.'}`
   } finally {
     loading.value = false
   }
 }
-
 onMounted(loadProducts)
 
 const categories = computed(()=>['Усі категорії',...new Set(products.value.map(p=>p.category))])
